@@ -1,0 +1,30 @@
+% Taller 6 - Unificacion paso a paso
+% Completa los tres predicados. Verifica con: swipl -g run_tests -t halt pruebas.plt
+
+% requiere(Tipo, Documento): hechos del dominio
+requiere(peligrosa, numero_un).
+requiere(sobredimensionada, permiso).
+
+% 1. mismo_puente(+E1, +E2): los dos embarques cruzan por el mismo puente.
+%    Un embarque es embarque(Id, PesoKg, Tipo, Puente, Documentos).
+%    Sin == ni = en el cuerpo: que lo diga el patron de la cabeza.
+mismo_puente(
+    embarque(_, _, _, Puente, _),
+    embarque(_, _, _, Puente, _)
+).
+
+% 2. falta(+Embarque, -Doc): el embarque requiere el documento Doc y no lo trae.
+falta(
+    embarque(_, _, Tipo, _, Documentos),
+    Doc
+) :-
+    requiere(Tipo, Doc),
+    \+ member(Doc, Documentos).
+
+% 3. aplica_descuento(+PesoKg, +Descuento): Descuento es
+%    descuento(UmbralKg, Pct, Criterio), con Criterio a_partir_de o mas_de.
+aplica_descuento(PesoKg, descuento(UmbralKg, _, a_partir_de)) :-
+    PesoKg >= UmbralKg.
+
+aplica_descuento(PesoKg, descuento(UmbralKg, _, mas_de)) :-
+    PesoKg > UmbralKg.
