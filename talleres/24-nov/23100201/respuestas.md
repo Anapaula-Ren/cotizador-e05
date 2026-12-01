@@ -22,3 +22,4 @@ procesado. De este modo el callback no bloquea al proceso que posee el total.
 ## Evidencia
 
 - Commit de la prueba que falla: `8ba7d5c`
+- Commit de la corrección: `8864056`
